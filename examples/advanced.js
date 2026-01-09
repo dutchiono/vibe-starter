@@ -15,7 +15,7 @@ const {
     uploadMetadata,
     deployNFT,
     deployFaucet
-} = require("../src/sdk");
+} = require("abyss-vibe-starter");
 
 async function main() {
     console.log("🌊 Starting advanced deployment...\n");

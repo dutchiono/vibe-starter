@@ -10,10 +10,12 @@ npm login
 cd vibe-starter
 
 # 3. Publish!
-npm publish --access public
+npm publish
 ```
 
-**That's it!** Your package will be at: https://www.npmjs.com/package/@abyss/vibe-starter
+**That's it!** Your package will be at: https://www.npmjs.com/package/abyss-vibe-starter
+
+**Note:** If you get a 2FA error, enable 2FA on npm first (see [NPM_2FA_FIX.md](./NPM_2FA_FIX.md))
 
 ---
 
@@ -30,7 +32,7 @@ npm publish --access public
 
 Just change the version in `package.json` and run:
 ```powershell
-npm publish --access public
+npm publish
 ```
 
 ---

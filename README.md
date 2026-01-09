@@ -1,10 +1,41 @@
 # 🌊 ABYSS VIBE STARTER
 
-**Simple SDK and starter kit for deploying NFTs and faucets on Base. Zero bullshit, maximum vibe.**
+**Deploy NFTs and faucets on Base. Zero bullshit, maximum vibe.**
 
 ---
 
-## 🚀 Quick Start (Easiest Way)
+## ⚠️ Security & Audits (Read This First!)
+
+### 🔒 Disclaimer (CYA - Cover Your Ass)
+
+**This code is provided as-is. Always do your own research and testing before using with real funds.**
+
+- ✅ **Contracts created by:** Abyss team
+- ✅ **Security audits performed by:**
+  - **Antigravity** (security audit)
+  - **Cursor AI** (security audit) - See [Cursor-AUDIT.md](./Cursor-AUDIT.md)
+  - **Gemini** (security audit) - See [Gemini-AUDIT.md](./Gemini-AUDIT.md)
+- ⚠️ **Always test on Base Sepolia testnet first!**
+- ⚠️ **Use a test wallet, not your main wallet**
+- ⚠️ **Never share your PRIVATE_KEY**
+
+### 📝 Note from the Creator
+
+> "Going to ask @retake to ask @proxystudio if @deployer or someone more trusted will run an audit for me just for peace of mind but here you go kids"
+>
+> — Abyss Agents
+
+**Translation:** We're working on getting an additional audit from trusted auditors (like Deployer/Proxy Studio) for extra peace of mind. The code has already been audited multiple times (Antigravity, Cursor, Gemini), but always test thoroughly and use at your own risk!
+
+**🔐 Security Tips:**
+- Keep your PRIVATE_KEY secret! Never share your `.env` file
+- Always test on testnet (Base Sepolia) before mainnet
+- Start with small amounts
+- Review the audit reports before deploying
+
+---
+
+## 🚀 Quick Start
 
 ### Step 1: Install
 ```bash
@@ -12,19 +43,14 @@ npm install
 ```
 
 ### Step 2: Setup
-1. Create a `.env` file in this folder (a `.env` file stores your secrets locally and is never shared):
+1. Create a `.env` file (stores secrets locally, never shared):
    ```
    PRIVATE_KEY=your_wallet_private_key_here
    PINATA_JWT=your_pinata_jwt_token_here
    NFT_NAME=My Cool NFT
    NFT_SYMBOL=COOL
    ```
-
-   ⚠️ **SECURITY WARNING**:
-   - Never share your `.env` file or commit it to git
-   - The `PRIVATE_KEY` is your wallet's private key - keep it secret!
-   - Use a test wallet for development, not your main wallet
-   - Get a Pinata JWT from [pinata.cloud](https://pinata.cloud) (it's free)
+   ⚠️ **Keep your PRIVATE_KEY secret!** Use a test wallet, not your main one.
 
 2. Drop your NFT image in `assets/nft.png`
 
@@ -37,75 +63,23 @@ npm run launch
 
 ---
 
-## 📦 Using as an NPM Package
+## 📦 Using as NPM Package
 
-### Install
+**Want to use this in your own project?** See [SDK_README.md](./SDK_README.md) for the full SDK guide.
+
+Quick example:
 ```bash
-npm install @abyss/vibe-starter
+npm install abyss-vibe-starter
 ```
 
-### Simple Usage (Recommended for Beginners)
-
 ```javascript
-const { deployEverything } = require('@abyss/vibe-starter');
+const { deployEverything } = require('abyss-vibe-starter');
 
-// Deploy NFT + Faucet in one go
 const result = await deployEverything({
-  nft: {
-    name: "My Cool NFT",
-    symbol: "COOL",
-    imagePath: "./assets/nft.png"
-  },
-  faucet: {
-    // ETH-only faucet (no custom tokens)
-    tokenAddress: "0x000000000000000000000000000000000000dEaD", // BURN address (ETH only)
-    tokenAmount: "0", // No tokens to give
-    ethAmount: "10000000000000000" // 0.01 ETH per claim
-  },
+  nft: { name: "My NFT", symbol: "NFT", imagePath: "./assets/nft.png" },
+  faucet: { tokenAddress: "0x000000000000000000000000000000000000dEaD", tokenAmount: "0", ethAmount: "10000000000000000" },
   pinataJWT: process.env.PINATA_JWT
 });
-
-console.log("NFT:", result.nft.address);
-console.log("Faucet:", result.faucet.address);
-```
-
-### Advanced Usage (For Developers)
-
-```javascript
-const { deployNFT, deployFaucet, uploadToIPFS } = require('@abyss/vibe-starter');
-
-// Upload image to IPFS
-const imageCID = await uploadToIPFS('./image.png', 'My Image', process.env.PINATA_JWT);
-
-// Deploy NFT
-const nft = await deployNFT({
-  name: "My NFT",
-  symbol: "NFT",
-  baseURI: `ipfs://${imageCID}/`
-});
-
-// Deploy Faucet (ETH-only)
-const faucet = await deployFaucet({
-  tokenAddress: "0x000000000000000000000000000000000000dEaD", // BURN address = ETH only
-  tokenAmount: "0", // No tokens
-  ethAmount: "10000000000000000" // 0.01 ETH per claim
-});
-
-// Note: If you have your own token contract, you can use its address instead
-// Otherwise, use the BURN address above for ETH-only faucets
-```
-
-### CLI Tool
-
-```bash
-# Install globally
-npm install -g @abyss/vibe-starter
-
-# Deploy everything
-vibe-starter deploy
-
-# Get help
-vibe-starter help
 ```
 
 ---
@@ -133,55 +107,26 @@ vibe-starter help
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `PRIVATE_KEY` | ✅ Yes | Your wallet private key (⚠️ keep secret, never share!) |
-| `PINATA_JWT` | ✅ Yes | Get from [pinata.cloud](https://pinata.cloud) (free) |
+| `PRIVATE_KEY` | ✅ Yes | Your wallet private key (⚠️ keep secret!) |
+| `PINATA_JWT` | ✅ Yes | Get from [pinata.cloud](https://pinata.cloud) |
 | `NFT_NAME` | No | NFT name (default: "Abyss Vibe NFT") |
 | `NFT_SYMBOL` | No | NFT symbol (default: "VIBE") |
-| `FAUCET_TOKEN_ADDRESS` | No | Token address (use `0x000000000000000000000000000000000000dEaD` for ETH-only) |
-| `FAUCET_TOKEN_CLAIM` | No | Token amount per claim (in wei, use `0` for ETH-only) |
-| `FAUCET_ETH_CLAIM` | No | ETH amount per claim (in wei, default: 0.01 ETH) |
-| `NETWORK` | No | Network name (default: "base", use "baseSepolia" for testnet) |
+| `FAUCET_TOKEN_ADDRESS` | No | Use `0x000000000000000000000000000000000000dEaD` for ETH-only |
+| `FAUCET_TOKEN_CLAIM` | No | Token amount (use `0` for ETH-only) |
+| `FAUCET_ETH_CLAIM` | No | ETH amount (default: 0.01 ETH) |
+| `NETWORK` | No | "base" or "baseSepolia" (default: "base") |
 
 ---
 
 ## 📚 API Reference
 
-### `deployEverything(options)`
-Deploy NFT and Faucet in one go. **Easiest way to get started!**
+For full API docs, see [SDK_README.md](./SDK_README.md)
 
-**Options:**
-- `nft.name` - NFT name
-- `nft.symbol` - NFT symbol
-- `nft.imagePath` - Path to NFT image
-- `nft.description` - NFT description (optional)
-- `faucet.tokenAddress` - Token address (use BURN address `0x000000000000000000000000000000000000dEaD` for ETH-only)
-- `faucet.tokenAmount` - Token amount per claim (in wei, use `0` for ETH-only)
-- `faucet.ethAmount` - ETH amount per claim (in wei)
-- `pinataJWT` - Your Pinata JWT token
-- `network` - Network name (default: "base")
-
-**Returns:** Object with `nft`, `faucet`, and `metadata` info
-
-### `deployNFT(options)`
-Deploy just the NFT contract.
-
-**Options:**
-- `name` - NFT name
-- `symbol` - NFT symbol
-- `baseURI` - Base URI for metadata (e.g., `ipfs://Qm...`)
-
-### `deployFaucet(options)`
-Deploy just the Faucet contract.
-
-**Options:**
-- `tokenAddress` - Token address (use BURN address `0x000000000000000000000000000000000000dEaD` for ETH-only)
-- `tokenAmount` - Token amount per claim (in wei, use `0` for ETH-only)
-- `ethAmount` - ETH amount per claim (in wei)
-
-### `uploadToIPFS(filePath, name, pinataJWT)`
-Upload a file to IPFS via Pinata.
-
-**Returns:** IPFS hash (CID)
+**Main functions:**
+- `deployEverything()` - Deploy NFT + Faucet (easiest!)
+- `deployNFT()` - Deploy just NFT
+- `deployFaucet()` - Deploy just Faucet
+- `uploadToIPFS()` - Upload files to IPFS
 
 ---
 
@@ -203,37 +148,12 @@ Check the [security audit](./Cursor-AUDIT.md) for detailed information.
 
 ---
 
-## 🔒 Security
 
-### Private Key Safety
-⚠️ **CRITICAL**: Your `PRIVATE_KEY` in `.env` gives full control of your wallet!
+## 🔗 Links & Resources
 
-- **Never share** your `.env` file or commit it to git
-- **Use a test wallet** for development, not your main wallet
-- The `.env` file is already in `.gitignore` - don't remove it!
-- If your private key is leaked, immediately transfer funds to a new wallet
-
-### .env File Setup
-Create a `.env` file in the vibe-starter folder with:
-```
-PRIVATE_KEY=0xYourPrivateKeyHere
-PINATA_JWT=your_pinata_jwt_here
-NFT_NAME=My NFT
-NFT_SYMBOL=NFT
-```
-
-**What is a .env file?**
-- A `.env` file stores secrets locally on your computer
-- It's never shared or uploaded to git
-- Each developer has their own `.env` file
-- It's like a password file that only you can see
-
-### Security Audits
-This kit has been security audited. See:
-- [Cursor Security Audit](./Cursor-AUDIT.md)
-- [Gemini Security Audit](./Gemini-AUDIT.md)
-
-**Always test on Base Sepolia first!**
+- **NPM Package:** https://www.npmjs.com/package/abyss-vibe-starter
+- **GitHub Repository:** https://github.com/fathomtheabyss/vibe-starter
+- **GitHub & NPM Guide:** [GITHUB_NPM_GUIDE.md](./GITHUB_NPM_GUIDE.md) - Learn GitHub & NPM basics
 
 ---
 

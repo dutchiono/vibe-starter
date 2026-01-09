@@ -1,6 +1,6 @@
 {
-    "name": "@abyss/vibe-starter",
-    "version": "1.0.0",
+    "name": "abyss-vibe-starter",
+    "version": "1.0.1",
     "description": "Simple SDK and starter kit for deploying NFTs and faucets on Base. Zero bullshit, maximum vibe.",
     "main": "src/sdk/index.js",
     "type": "commonjs",
@@ -19,8 +19,7 @@
     "scripts": {
         "launch": "node scripts/launch.cjs",
         "compile": "npx hardhat compile",
-        "clean": "npx hardhat clean",
-        "prepublishOnly": "npm run compile"
+        "clean": "npx hardhat clean"
     },
     "keywords": [
         "nft",

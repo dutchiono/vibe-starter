@@ -41,12 +41,12 @@ npm run launch
 
 ### 1. Install
 ```bash
-npm install @abyss/vibe-starter
+npm install abyss-vibe-starter
 ```
 
 ### 2. Use in Your Code
 ```javascript
-const { deployEverything } = require('@abyss/vibe-starter');
+const { deployEverything } = require('abyss-vibe-starter');
 
 const result = await deployEverything({
   nft: {
@@ -69,7 +69,7 @@ console.log("NFT:", result.nft.address);
 ### 3. Or Use CLI
 ```bash
 # Install globally
-npm install -g @abyss/vibe-starter
+npm install -g abyss-vibe-starter
 
 # Deploy
 vibe-starter deploy
@@ -99,6 +99,15 @@ vibe-starter deploy
 - Check the [README](./README.md) for full documentation
 - See [examples](./examples/) for code samples
 - Review [security audits](./Cursor-AUDIT.md) for details
+- **New to GitHub/NPM?** See [GITHUB_NPM_GUIDE.md](./GITHUB_NPM_GUIDE.md)
+
+---
+
+## 🔗 Quick Links
+
+- **NPM Package:** https://www.npmjs.com/package/abyss-vibe-starter
+- **GitHub Repo:** https://github.com/fathomtheabyss/vibe-starter
+- **GitHub & NPM Guide:** [GITHUB_NPM_GUIDE.md](./GITHUB_NPM_GUIDE.md)
 
 ---
 

@@ -10,7 +10,7 @@
  */
 
 require("dotenv").config();
-const { deployEverything } = require("../src/sdk");
+const { deployEverything } = require("abyss-vibe-starter");
 
 async function main() {
     console.log("🌊 Starting deployment...\n");

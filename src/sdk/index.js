@@ -5,7 +5,7 @@
  *
  * @example
  * // Simple usage - deploy everything
- * const { deployEverything } = require('@abyss/vibe-starter');
+ * const { deployEverything } = require('abyss-vibe-starter');
  *
  * const result = await deployEverything({
  *   nft: {

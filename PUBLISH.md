@@ -1,6 +1,6 @@
 # 📦 How to Publish to NPM
 
-Step-by-step guide to publish `@abyss/vibe-starter` to npm.
+Step-by-step guide to publish `abyss-vibe-starter` to npm.
 
 ---
 
@@ -8,9 +8,7 @@ Step-by-step guide to publish `@abyss/vibe-starter` to npm.
 
 1. **NPM Account**: Sign up at [npmjs.com](https://www.npmjs.com/signup) (it's free!)
 2. **NPM CLI**: Make sure you have npm installed (`npm --version`)
-3. **Organization**: Since the package is `@abyss/vibe-starter`, you need either:
-   - An npm organization called "abyss", OR
-   - Publish as public (we'll use `--access public`)
+3. **2FA**: npm requires 2FA for publishing (see [NPM_2FA_FIX.md](./NPM_2FA_FIX.md) if you get an error)
 
 ---
 
@@ -46,15 +44,15 @@ cd vibe-starter
 ### Step 4: Publish!
 
 ```powershell
-npm publish --access public
+npm publish
 ```
 
-The `--access public` flag is needed because `@abyss/vibe-starter` is a scoped package.
+**Note:** If you get a 2FA error, you need to enable 2FA on your npm account first (see [NPM_2FA_FIX.md](./NPM_2FA_FIX.md)).
 
 ### Step 5: Verify
 
 After publishing, check:
-- https://www.npmjs.com/package/@abyss/vibe-starter
+- https://www.npmjs.com/package/abyss-vibe-starter
 
 ---
 
@@ -88,7 +86,7 @@ When you make changes:
 
 2. **Publish again**:
    ```powershell
-   npm publish --access public
+   npm publish
    ```
 
 ### Version Numbers
@@ -105,16 +103,15 @@ When you make changes:
 
 ### "You do not have permission to publish"
 - Make sure you're logged in: `npm whoami`
-- For scoped packages, you might need to create the "abyss" organization first, OR
-- Use `--access public` to publish publicly
+- Verify your email on npm
+
+### "Two-factor authentication required"
+- npm requires 2FA for publishing
+- See [NPM_2FA_FIX.md](./NPM_2FA_FIX.md) for how to enable it
 
 ### "Package name already exists"
-- The name `@abyss/vibe-starter` might be taken
+- The name `abyss-vibe-starter` might be taken
 - Either use a different name, or contact npm support
-
-### "Invalid package name"
-- Scoped packages must start with `@`
-- Package name format: `@scope/package-name`
 
 ---
 
@@ -123,13 +120,13 @@ When you make changes:
 Users can now install with:
 
 ```bash
-npm install @abyss/vibe-starter
+npm install abyss-vibe-starter
 ```
 
 Or use the CLI:
 
 ```bash
-npm install -g @abyss/vibe-starter
+npm install -g abyss-vibe-starter
 vibe-starter deploy
 ```
 
@@ -148,7 +145,7 @@ Before publishing:
 
 Ready to publish? Run:
 ```powershell
-npm publish --access public
+npm publish
 ```
 
 ---
