@@ -1,0 +1,38 @@
+# Development files
+node_modules/
+.env
+.env.example
+*.log
+
+# Build artifacts
+.openzeppelin/
+cache/
+artifacts/
+deployments/
+metadata/
+assets/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+.temp-*
+nul
+
+# Documentation (keep README)
+*.md
+!README.md
+
+# Examples (include them - they're helpful!)
+# examples/
